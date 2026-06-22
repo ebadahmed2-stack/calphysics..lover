@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cal Physics Lover Portal</title>
+    <script src="https://jsdelivr.net" id="MathJax-script" async></script>
+    <style>
+        :root {
+            --bg: #060414;
+            --panel: rgba(22, 16, 51, 0.8);
+            --border: #a855f7;
+            --text: #f3e8ff;
+            --text-dim: #a78bfa;
+        }
+        body {
+            font-family: sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .container {
+            width: 100%;
+            max-width: 800px;
+            background: var(--panel);
+            border: 2px solid var(--border);
+            padding: 30px;
+            border-radius: 20px;
+            box-sizing: border-box;
+            margin-bottom: 20px;
+        }
+        h1 { text-align: center; margin: 0 0 5px 0; color: #fff; }
+        p.tagline { text-align: center; color: var(--text-dim); margin: 0 0 25px 0; }
+        .section-title { font-size: 1.2rem; font-weight: bold; border-bottom: 1px solid var(--border); padding-bottom: 5px; margin-bottom: 15px; color: #fff; }
+        input, textarea {
+            width: 100%; padding: 12px; background: #05030f; border: 1px solid var(--border);
+            border-radius: 8px; color: white; box-sizing: border-box; margin-bottom: 15px; font-size: 1rem;
+        }
+        .input-row { position: relative; }
+        .voice-btn {
+            position: absolute; right: 10px; top: 10px; width: 35px; height: 35px;
+            background: rgba(168, 85, 247, 0.3); border: 1px solid var(--border); border-radius: 50%; cursor: pointer;
+        }
+        .action-btn {
+            width: 100%; padding: 15px; background: linear-gradient(90deg, #a855f7, #6366f1);
+            border: none; border-radius: 12px; color: white; font-size: 1.1rem; font-weight: bold; cursor: pointer;
+        }
+        .action-btn:hover { filter: brightness(1.2); }
+        .output-box {
+            margin-top: 20px; padding: 20px; background: #05030f; border: 1px solid var(--border);
+            border-radius: 12px; display: none; min-height: 50px; font-size: 1.05rem; line-height: 1.5; white-space: pre-wrap;
+        }
+        .calc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; max-width: 300px; margin: 0 auto; }
+        .calc-btn { padding: 15px; background: rgba(255,255,255,0.05); border: 1px solid var(--border); color: white; font-size: 1.1rem; border-radius: 8px; cursor: pointer; }
+        .calc-btn:hover { background: rgba(168, 85, 247, 0.2); }
+        .formula-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .formula-card { background: rgba(255,255,255,0.02); border: 1px solid rgba(168, 85, 247, 0.3); padding: 12px; border-radius: 8px; }
+        .footer { text-align: center; color: rgba(243, 232, 255, 0.4); font-size: 0.9rem; margin-top: 20px; }
+        .footer span { color: var(--text-dim); font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>CAL PHYSICS LOVER</h1>
+    <p class="tagline">The Complete Basic & Advanced Physics Portal</p>
+    
+    <label style="display:block; margin-bottom:5px; font-weight:bold;">1. Enter Gemini API Key First:</label>
+    <input type="password" id="apiKey" placeholder="Paste your API key here...">
+</div>
+
+<!-- SECTION 1: AI SOLVER -->
+<div class="container">
+    <div class="section-title">🌌 Physics Question Solver (With Steps)</div>
+    <div class="input-row">
+        <textarea id="question" rows="4" placeholder="Type or use the microphone to ask your basic or advanced physics question..."></textarea>
+        <button class="voice-btn" id="voiceBtn" onclick="toggleVoice()" title="Voice to Text">🎙️</button>
+    </div>
+    <button class="action-btn" onclick="askPhysicsAI()">Solve with Full Breakdown</button>
+    <div id="outputBox" class="output-box"></div>
+</div>
+
+<!-- SECTION 2: CALCULATOR -->
+<div class="container">
+    <div class="section-title">🔢 Scientific Calculator</div>
+    <input type="text" id="calcScreen" value="0" readonly style="text-align:right; font-size:1.5rem; margin-bottom:15px;">
+    <div class="calc-grid">
+        <button class="calc-btn" onclick="clearCalc()">C</button>
+        <button class="calc-btn" onclick="pressCalc('(')">(</button>
+        <button class="calc-btn" onclick="pressCalc(')')">)</button>
+        <button class="calc-btn" onclick="pressCalc('/')">/</button>
+        <button class="calc-btn" onclick="pressCalc('7')">7</button>
+        <button class="calc-btn" onclick="pressCalc('8')">8</button>
+        <button class="calc-btn" onclick="pressCalc('9')">9</button>
+        <button class="calc-btn" onclick="pressCalc('*')">*</button>
+        <button class="calc-btn" onclick="pressCalc('4')">4</button>
+        <button class="calc-btn" onclick="pressCalc('5')">5</button>
+        <button class="calc-btn" onclick="pressCalc('6')">6</button>
+        <button class="calc-btn" onclick="pressCalc('-')">-</button>
+        <button class="calc-btn" onclick="pressCalc('1')">1</button>
+        <button class="calc-btn" onclick="pressCalc('2')">2</button>
+        <button class="calc-btn" onclick="pressCalc('3')">3</button>
+        <button class="calc-btn" onclick="pressCalc('+')">+</button>
+        <button class="calc-btn" onclick="pressCalc('0')">0</button>
+        <button class="calc-btn" onclick="pressCalc('.')">.</button>
+        <button class="calc-btn" onclick="mathFunc('Math.sqrt')">√</button>
+        <button class="calc-btn" style="background:var(--border);" onclick="solveCalc()">=</button>
+    </div>
+</div>
+
+<!-- SECTION 3: FORMULAS -->
+<div class="container">
+    <div class="section-title">📚 Physics Formula Finder</div>
+    <input type="text" id="formulaSearch" placeholder="Type to filter formulas (velocity, quantum, force)..." oninput="filterFormulas()">
+    <div class="formula-grid" id="formulaGrid">
+        <div class="formula-card" data-tags="velocity kinematics basic"><b>Velocity:</b> \(v = v_0 + at\)</div>
+        <div class="formula-card" data-tags="displacement kinematics basic"><b>Displacement:</b> \(d = v_0t + \frac{1}{2}at^2\)</div>
+        <div class="formula-card" data-tags="force law basic"><b>Newton's 2nd Law:</b> \(F = ma\)</div>
+        <div class="formula-card" data-tags="relativity einstein advanced"><b>Energy-Mass:</b> \(E = mc^2\)</div>
+        <div class="formula-card" data-tags="quantum planck advanced"><b>Planck Relation:</b> \(E = h\nu\)</div>
+        <div class="formula-card" data-tags="schrodinger wave advanced"><b>Schrödinger Equation:</b> \(i\hbar\frac{\partial}{\partial t}\Psi = \hat{H}\Psi\)</div>
+    </div>
+</div>
+
+<div class="footer">
+    Website engineered for <span>Cal Physics Lover</span> portal. Credits proudly attributed to <span>cal physics guy</span>.
+</div>
+
+<script>
+// CALCULATOR CORE ENGINE
+let calcState = '0';
+function pressCalc(val) {
+    if (calcState === '0') calcState = '';
+    calcState += val;
+    document.getElementById('calcScreen').value = calcState;
+}
+function clearCalc() {
+    calcState = '0';
+    document.getElementById('calcScreen').value = calcState;
+}
+function mathFunc(func) {
+    calcState = func + '(' + calcState + ')';
+    document.getElementById('calcScreen').value = calcState;
+}
+function solveCalc() {
+    try {
+        let result = eval(calcState);
+        calcState = String(result);
+        document.getElementById('calcScreen').value = calcState;
+    } catch(e) {
+        document.getElementById('calcScreen').value = 'Error';
+        calcState = '0';
+    }
+}
+
+// FORMULA FILTER ENGINE
+function filterFormulas() {
+    const txt = document.getElementById('formulaSearch').value.toLowerCase();
+    document.querySelectorAll('.formula-card').forEach(card => {
+        const match = card.getAttribute('data-tags').includes(txt) || card.innerText.toLowerCase().includes(txt);
+        card.style.style.display = match ? 'block' : 'none';
+    });
+}
+
+// VOICE ENGINE
+let recognition;
+let isListening = false;
+if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    recognition = new SpeechRecognition();
+    recognition.continuous = false;
+    recognition.onresult = function(e) {
+        document.getElementById('question').value += e.results[0][0].transcript;
+        isListening = false;
+        document.getElementById('voiceBtn').innerText = '🎙️';
+    };
+    recognition.onerror = function() {
+        isListening = false;
+        document.getElementById('voiceBtn').innerText = '🎙️';
+    };
+}
+function toggleVoice() {
+    if (!recognition) { alert('Voice typing not supported on this browser.'); return; }
+    if (!isListening) {
+        recognition.start();
+        isListening = true;
+        document.getElementById('voiceBtn').innerText = '🛑';
+    } else {
+        recognition.stop();
+        isListening = false;
+        document.getElementById('voiceBtn').innerText = '🎙️';
+    }
+}
+
+// GOOGLE AI SOLVER ENGINE
+async function askPhysicsAI() {
+    const query = document.getElementById('question').value.trim();
+    const apiKey = document.getElementById('apiKey').value.trim();
+    const output = document.getElementById('outputBox');
+
+    if (!apiKey) { alert('Please enter your Gemini API key inside the top input box.'); return; }
+    if (!query) { alert('Please enter a physics question.'); return; }
+
+    output.style.display = 'block';
+    output.style.color = '#fff';
+    output.innerText = 'Connecting to Google API Matrix... Processing your variables and calculations...';
+
+    try {
