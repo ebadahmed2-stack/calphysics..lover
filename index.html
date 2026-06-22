@@ -157,12 +157,12 @@ function solveCalc() {
     }
 }
 
-// FORMULA FILTER ENGINE
+// FORMULA FILTER ENGINE (TYPO FIXED HERE)
 function filterFormulas() {
     const txt = document.getElementById('formulaSearch').value.toLowerCase();
     document.querySelectorAll('.formula-card').forEach(card => {
         const match = card.getAttribute('data-tags').includes(txt) || card.innerText.toLowerCase().includes(txt);
-        card.style.style.display = match ? 'block' : 'none';
+        card.style.display = match ? 'block' : 'none';
     });
 }
 
@@ -174,7 +174,7 @@ if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
     recognition = new SpeechRecognition();
     recognition.continuous = false;
     recognition.onresult = function(e) {
-        document.getElementById('question').value += e.results[0][0].transcript;
+        document.getElementById('question').value += e.results[transcript];
         isListening = false;
         document.getElementById('voiceBtn').innerText = '🎙️';
     };
